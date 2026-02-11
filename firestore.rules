@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Collection des rendez-vous
+    match /appointments/{appointmentId} {
+      // Permettre la création depuis le site public (sans authentification)
+      allow create: if true;
+      
+      // Lecture, mise à jour et suppression uniquement pour les utilisateurs authentifiés
+      allow read, update, delete: if request.auth != null;
+    }
+    
+    // Bloquer tout autre accès par défaut
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
